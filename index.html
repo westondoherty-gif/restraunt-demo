@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rocha's Mexican Fast Food – Colorado Springs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:wght@300;400;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --chili:    #C0392B;
+      --gold:     #E8A217;
+      --cream:    #FDF6EC;
+      --charcoal: #1C1C1C;
+      --smoke:    #3D3530;
+      --lime:     #4CAF50;
+      --white:    #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--charcoal); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 64px;
+      background: rgba(28,28,28,0.93);
+      backdrop-filter: blur(8px);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+    }
+    .nav-logo span { color: var(--white); }
+    nav ul {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    nav ul a {
+      color: #ccc; text-decoration: none; font-size: 0.85rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color .2s;
+    }
+    nav ul a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--chili); color: var(--white) !important;
+      padding: 0.4rem 1.1rem; border-radius: 2px;
+      font-weight: 700;
+    }
+    .nav-cta:hover { background: #a93226; color: var(--white) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--charcoal);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-text {
+      padding: 10vw 6vw 10vw 8vw;
+      position: relative; z-index: 2;
+    }
+    .hero-eyebrow {
+      font-size: 0.78rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 8vw, 7rem);
+      line-height: 0.92;
+      color: var(--white);
+      margin-bottom: 1.4rem;
+    }
+    .hero-title em {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--gold);
+      display: block;
+      font-size: 0.72em;
+    }
+    .hero-sub {
+      color: #bbb; font-size: 1rem; line-height: 1.7;
+      max-width: 380px; margin-bottom: 2.2rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--chili); color: var(--white);
+      padding: 0.85rem 2rem; border: none; border-radius: 2px;
+      font-family: 'Lato', sans-serif; font-weight: 700;
+      font-size: 0.9rem; letter-spacing: 0.07em;
+      text-transform: uppercase; cursor: pointer;
+      text-decoration: none; display: inline-block;
+      transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: #a93226; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      padding: 0.85rem 2rem; border: 1.5px solid rgba(255,255,255,0.35);
+      border-radius: 2px; font-family: 'Lato', sans-serif; font-weight: 700;
+      font-size: 0.9rem; letter-spacing: 0.07em; text-transform: uppercase;
+      cursor: pointer; text-decoration: none; display: inline-block;
+      transition: border-color .2s, transform .15s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+    .hero-badges {
+      display: flex; gap: 1.5rem; margin-top: 2.4rem; flex-wrap: wrap;
+    }
+    .badge {
+      display: flex; flex-direction: column;
+    }
+    .badge-val {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem; color: var(--gold); line-height: 1;
+    }
+    .badge-label {
+      font-size: 0.7rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #888;
+    }
+    .hero-img-wrap {
+      position: relative; height: 100vh; overflow: hidden;
+    }
+    .hero-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.75);
+    }
+    .hero-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, var(--charcoal) 0%, transparent 30%);
+    }
+
+    /* ── TICKER ── */
+    .ticker-wrap {
+      background: var(--chili); overflow: hidden;
+      white-space: nowrap; padding: 0.7rem 0;
+    }
+    .ticker-track {
+      display: inline-flex; animation: ticker 22s linear infinite;
+    }
+    .ticker-track span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem; letter-spacing: 0.15em;
+      color: var(--white); padding: 0 2.5rem;
+    }
+    .ticker-track span::after {
+      content: '✦'; margin-left: 2.5rem; color: var(--gold);
+    }
+    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* ── INFO STRIP ── */
+    .info-strip {
+      background: var(--smoke); color: var(--white);
+      display: flex; justify-content: center; gap: 3rem;
+      flex-wrap: wrap; padding: 1.6rem 5vw;
+    }
+    .info-item {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 0.88rem; letter-spacing: 0.04em;
+    }
+    .info-item .icon { font-size: 1.1rem; }
+    .info-item strong { color: var(--gold); }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 6rem 8vw; }
+    .section-label {
+      font-size: 0.72rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--chili);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1; color: var(--charcoal);
+      margin-bottom: 1.2rem;
+    }
+    .section-title .accent { color: var(--chili); }
+
+    /* ── MENU ── */
+    .menu-section { background: var(--white); }
+    .menu-section .section-title { margin-bottom: 2.6rem; }
+    .menu-intro {
+      font-size: 1rem; color: #666; max-width: 520px;
+      line-height: 1.7; margin-bottom: 2.6rem;
+    }
+    .menu-tabs {
+      display: flex; gap: 0; border-bottom: 2px solid #eee;
+      margin-bottom: 2.4rem;
+    }
+    .tab-btn {
+      background: none; border: none; cursor: pointer;
+      font-family: 'Lato', sans-serif; font-weight: 700;
+      font-size: 0.82rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #999;
+      padding: 0.75rem 1.4rem;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px; transition: color .2s, border-color .2s;
+    }
+    .tab-btn.active { color: var(--chili); border-bottom-color: var(--chili); }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+    .menu-card {
+      border: 1.5px solid #eee; border-radius: 4px;
+      padding: 1.4rem 1.6rem;
+      transition: border-color .2s, box-shadow .2s;
+      display: flex; flex-direction: column; gap: 0.4rem;
+    }
+    .menu-card:hover { border-color: var(--gold); box-shadow: 0 4px 18px rgba(0,0,0,0.07); }
+    .menu-card-name {
+      font-weight: 700; font-size: 0.98rem; color: var(--charcoal);
+    }
+    .menu-card-desc { font-size: 0.84rem; color: #777; line-height: 1.5; }
+    .menu-card-tag {
+      display: inline-block; margin-top: 0.3rem;
+      background: #fef3d8; color: var(--gold);
+      font-size: 0.68rem; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 0.2rem 0.55rem;
+      border-radius: 2px; font-weight: 700;
+      align-self: flex-start;
+    }
+    .menu-panel { display: none; }
+    .menu-panel.active { display: block; }
+
+    /* ── REVIEWS ── */
+    .reviews-section { background: var(--charcoal); color: var(--white); }
+    .reviews-section .section-title { color: var(--white); }
+    .stars { color: var(--gold); font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.4rem; margin-top: 2.4rem;
+    }
+    .review-card {
+      background: #292320; border-radius: 4px;
+      padding: 1.6rem; border-left: 3px solid var(--chili);
+    }
+    .review-text { font-size: 0.95rem; line-height: 1.7; color: #ccc; margin-bottom: 1rem; }
+    .review-author { font-size: 0.78rem; letter-spacing: 0.08em; color: var(--gold); text-transform: uppercase; font-weight: 700; }
+    .review-meta { font-size: 0.75rem; color: #666; margin-top: 0.2rem; }
+    .overall-rating {
+      display: flex; align-items: center; gap: 1.6rem;
+      margin-bottom: 1.6rem; flex-wrap: wrap;
+    }
+    .rating-big {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem; color: var(--gold); line-height: 1;
+    }
+    .rating-details { display: flex; flex-direction: column; gap: 0.2rem; }
+    .rating-details .stars { font-size: 1.4rem; }
+    .rating-details p { color: #999; font-size: 0.85rem; }
+
+    /* ── MAP / VISIT ── */
+    .visit-section {
+      background: var(--cream);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5vw;
+      align-items: start;
+    }
+    .visit-info { padding-top: 1rem; }
+    .hours-table { width: 100%; border-collapse: collapse; margin: 1.4rem 0; }
+    .hours-table tr { border-bottom: 1px solid #e8e0d4; }
+    .hours-table td {
+      padding: 0.65rem 0; font-size: 0.9rem; color: #555;
+    }
+    .hours-table td:first-child { font-weight: 700; color: var(--charcoal); width: 38%; }
+    .today { background: #fef3d8; }
+    .today td { color: var(--charcoal) !important; font-weight: 700 !important; }
+    .today td:last-child { color: var(--chili) !important; }
+    .map-wrap {
+      border-radius: 4px; overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      height: 380px;
+    }
+    .map-wrap iframe { width: 100%; height: 100%; border: none; }
+    .contact-row {
+      display: flex; align-items: center; gap: 0.7rem;
+      font-size: 0.92rem; color: #555; margin-bottom: 0.8rem;
+    }
+    .contact-row .icon { color: var(--chili); font-size: 1rem; }
+    .contact-row a { color: var(--chili); text-decoration: none; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal); color: #777;
+      padding: 2.5rem 8vw;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem; color: var(--gold); letter-spacing: 0.04em;
+    }
+    footer p { font-size: 0.8rem; }
+    .footer-links { display: flex; gap: 1.2rem; }
+    .footer-links a { color: #777; text-decoration: none; font-size: 0.8rem; transition: color .2s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-img-wrap { height: 45vw; }
+      .hero-text { padding: 7rem 6vw 3rem; }
+      .hero-img-overlay { background: linear-gradient(to bottom, var(--charcoal) 0%, transparent 30%); }
+      .visit-section { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Rocha's <span>Mexican</span></div>
+  <ul>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit Us</a></li>
+    <li><a href="tel:+17193082774" class="nav-cta">Call Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Colorado Springs · Since Day One</p>
+    <h1 class="hero-title">
+      <em>Real</em>
+      Mexican<br>Fast Food
+    </h1>
+    <p class="hero-sub">
+      Carne asada burritos, rolled tacos, and loaded fries — made fresh, 
+      served fast, every single day on South Nevada Ave.
+    </p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">See the Menu</a>
+      <a href="#visit" class="btn-outline">Find Us</a>
+    </div>
+    <div class="hero-badges">
+      <div class="badge">
+        <span class="badge-val">4.4★</span>
+        <span class="badge-label">246 Reviews</span>
+      </div>
+      <div class="badge">
+        <span class="badge-val">$10</span>
+        <span class="badge-label">Starting From</span>
+      </div>
+      <div class="badge">
+        <span class="badge-val">9PM</span>
+        <span class="badge-label">Open Until</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-img-wrap">
+    <img 
+      src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=1200&auto=format&fit=crop" 
+      alt="Carne asada tacos and Mexican food"
+    />
+    <div class="hero-img-overlay"></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Carne Asada Burrito</span>
+    <span>Rolled Tacos</span>
+    <span>Carne Asada Fries</span>
+    <span>Fish Taco</span>
+    <span>Nachos Supreme</span>
+    <span>Drive-Through Open</span>
+    <span>Carne Asada Burrito</span>
+    <span>Rolled Tacos</span>
+    <span>Carne Asada Fries</span>
+    <span>Fish Taco</span>
+    <span>Nachos Supreme</span>
+    <span>Drive-Through Open</span>
+  </div>
+</div>
+
+<!-- INFO STRIP -->
+<div class="info-strip">
+  <div class="info-item">
+    <span class="icon">🚗</span>
+    <span><strong>Drive-Through</strong> Available</span>
+  </div>
+  <div class="info-item">
+    <span class="icon">🍽️</span>
+    <span><strong>Dine-In</strong> Welcome</span>
+  </div>
+  <div class="info-item">
+    <span class="icon">🛵</span>
+    <span><strong>Delivery</strong> Available</span>
+  </div>
+  <div class="info-item">
+    <span class="icon">📍</span>
+    <span>1534 S Nevada Ave, <strong>Colorado Springs</strong></span>
+  </div>
+  <div class="info-item">
+    <span class="icon">📞</span>
+    <span><a href="tel:+17193082774" style="color:#fff; text-decoration:none;">(719) 308-2774</a></span>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <p class="section-label">What We Serve</p>
+  <h2 class="section-title">The <span class="accent">Menu</span></h2>
+  <p class="menu-intro">Fresh ingredients, bold flavors. Everything made to order — whether you're pulling through the drive-through or sitting down with us.</p>
+
+  <div class="menu-tabs">
+    <button class="tab-btn active" onclick="switchTab('popular', this)">Popular</button>
+    <button class="tab-btn" onclick="switchTab('burritos', this)">Burritos</button>
+    <button class="tab-btn" onclick="switchTab('tacos', this)">Tacos</button>
+    <button class="tab-btn" onclick="switchTab('sides', this)">Sides & More</button>
+  </div>
+
+  <div class="menu-panel active" id="popular">
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-name">Carne Asada Burrito Rice &amp; Beans</div>
+        <div class="menu-card-desc">Grilled carne asada, fluffy rice, and seasoned beans wrapped in a warm flour tortilla.</div>
+        <span class="menu-card-tag">⭐ Most Popular</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Carne Asada Fries</div>
+        <div class="menu-card-desc">Crispy fries loaded with grilled carne asada, cheese, guacamole, and sour cream.</div>
+        <span class="menu-card-tag">⭐ Fan Favorite</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Nachos Supreme</div>
+        <div class="menu-card-desc">Tortilla chips piled high with cheese, jalapeños, pico de gallo, and your choice of protein.</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">3 Rolled Tacos Rice &amp; Beans</div>
+        <div class="menu-card-desc">Three crispy rolled tacos with guacamole and sour cream, served with rice and beans.</div>
+        <span class="menu-card-tag">⭐ Most Popular</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Fish Taco</div>
+        <div class="menu-card-desc">Fresh, lightly battered fish with cabbage slaw, pico de gallo, and chipotle crema.</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Mango Juice</div>
+        <div class="menu-card-desc">Freshly made mango agua fresca — the perfect companion to any meal.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-panel" id="burritos">
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-name">Carne Asada Burrito Rice &amp; Beans</div>
+        <div class="menu-card-desc">Grilled steak, rice, and beans in a flour tortilla.</div>
+        <span class="menu-card-tag">⭐ Most Popular</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Steak Egg &amp; Cheese Burrito</div>
+        <div class="menu-card-desc">Grilled steak, scrambled eggs, and melted cheese — great for breakfast or any time.</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Steak Chorizo &amp; Egg Burrito</div>
+        <div class="menu-card-desc">Seasoned chorizo, grilled steak, and fluffy scrambled eggs.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-panel" id="tacos">
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-name">Taco de Carne Asada</div>
+        <div class="menu-card-desc">Street-style taco with grilled carne asada, onion, cilantro, and salsa on a corn tortilla.</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Fish Taco</div>
+        <div class="menu-card-desc">Battered fish, cabbage slaw, pico de gallo, and chipotle crema.</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">3 Rolled Tacos Rice &amp; Beans</div>
+        <div class="menu-card-desc">Three crispy rolled tacos with guacamole and sour cream.</div>
+        <span class="menu-card-tag">⭐ Most Popular</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">12 Rolled Tacos</div>
+        <div class="menu-card-desc">A dozen crispy rolled tacos with pico de gallo and cheese — perfect for sharing.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-panel" id="sides">
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-name">Carne Asada Fries</div>
+        <div class="menu-card-desc">Crispy fries loaded with carne asada, cheese, guac, and sour cream.</div>
+        <span class="menu-card-tag">⭐ Fan Favorite</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Nachos Supreme</div>
+        <div class="menu-card-desc">Loaded tortilla chips with cheese, jalapeños, and pico de gallo.</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Mango Juice</div>
+        <div class="menu-card-desc">Fresh mango agua fresca to wash it all down.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <p class="section-label" style="color:#E8A217;">What People Say</p>
+  <h2 class="section-title">Real <span style="color:var(--chili)">Reviews</span></h2>
+  <div class="overall-rating">
+    <span class="rating-big">4.4</span>
+    <div class="rating-details">
+      <div class="stars">★★★★☆</div>
+      <p>Based on 246 Google Reviews</p>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Awesome staff, price, portions and flavor. The convenience of a drive-thru is what made our decision — and we were not disappointed."</p>
+      <div class="review-author">Diana</div>
+      <div class="review-meta">Local Guide · 106 reviews</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Very good food. Every time I go there, it's fresh, tasty. The flying saucer and shredded beef tacos are fried amazingness."</p>
+      <div class="review-author">T.</div>
+      <div class="review-meta">Local Guide · 21 reviews</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"I was looking for a good drive-thru option for Mexican food and this place did not disappoint! The flavors are incredible and service was fast."</p>
+      <div class="review-author">Masie S.</div>
+      <div class="review-meta">Verified Google Review</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Will come back again. I'd rather eat here than Taco Bell hands down. Real Mexican fast food done right."</p>
+      <div class="review-author">Happy Customer</div>
+      <div class="review-meta">Google Review</div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit-section" id="visit">
+  <div class="visit-info">
+    <p class="section-label">Come Find Us</p>
+    <h2 class="section-title">Hours &amp;<br><span class="accent">Location</span></h2>
+
+    <div class="contact-row"><span class="icon">📍</span> 1534 S Nevada Ave, Colorado Springs, CO 80905</div>
+    <div class="contact-row"><span class="icon">📞</span> <a href="tel:+17193082774">(719) 308-2774</a></div>
+    <div class="contact-row"><span class="icon">🚗</span> Drive-Through · Dine-In · Delivery</div>
+
+    <table class="hours-table">
+      <tr><td>Monday</td><td>9 AM – 9 PM</td></tr>
+      <tr><td>Tuesday</td><td>9 AM – 9 PM</td></tr>
+      <tr><td>Wednesday</td><td>9 AM – 9 PM</td></tr>
+      <tr class="today"><td>Thursday ← Today</td><td>Open until 9 PM</td></tr>
+      <tr><td>Friday</td><td>9 AM – 9 PM</td></tr>
+      <tr><td>Saturday</td><td>9 AM – 9 PM</td></tr>
+      <tr><td>Sunday</td><td>9 AM – 9 PM</td></tr>
+    </table>
+
+    <a href="https://www.google.com/maps/place/Rocha's+Mexican+Fast+Food/@38.8156,-104.8223,17z" 
+       target="_blank" rel="noopener" class="btn-primary" style="margin-top:0.5rem;">
+      Get Directions
+    </a>
+  </div>
+  <div class="map-wrap">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3102.5!2d-104.8223!3d38.8156!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzjCsDQ4JzU2LjIiTiAxMDTCsDQ5JzIwLjMiVw!5e0!3m2!1sen!2sus!4v1234567890"
+      allowfullscreen="" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Rocha's Mexican Fast Food Location">
+    </iframe>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Rocha's Mexican Fast Food</div>
+  <p>© 2024 Rocha's Mexican Fast Food · Colorado Springs, CO</p>
+  <div class="footer-links">
+    <a href="#menu">Menu</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#visit">Visit</a>
+    <a href="tel:+17193082774">Call</a>
+  </div>
+</footer>
+
+<script>
+  function switchTab(panelId, btn) {
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(panelId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Highlight today's row dynamically
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const today = days[new Date().getDay()];
+  document.querySelectorAll('.hours-table tr').forEach(row => {
+    row.classList.remove('today');
+    if (row.cells[0] && row.cells[0].textContent.includes(today)) {
+      row.classList.add('today');
+      row.cells[0].textContent = today + ' ← Today';
+      row.cells[1].textContent = 'Open until 9 PM';
+    }
+  });
+</script>
+</body>
+</html>
